@@ -4,6 +4,10 @@ All notable changes to Beer Run are listed here, newest first. The format follow
 
 ## [Unreleased]
 
+### Added
+
+- Support for the Forerunner 165, 165 Music, 170, 170 Music, 265, 265S, 570, 70, 965 and 970.
+
 ## [1.1.0] - 2026-10-23
 
 ### Added

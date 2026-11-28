@@ -12,10 +12,12 @@ class ConfirmView extends WatchUi.View {
     private const BACK_ANGLE = -30;
     // Half the angle each button's arc covers.
     private const ARC_SPAN = 12;
+    // The sizes below are in pixels of a 260-pixel screen, see screenPixels.
     private const ARC_WIDTH = 8;
     // How far in from the edge the check and cross are drawn.
     private const MARK_INSET = 30;
     private const MARK_SIZE = 9;
+    private const MARK_PEN_WIDTH = 4;
 
     private var _question as String;
     private var _icon as WatchUi.BitmapResource;
@@ -56,9 +58,10 @@ class ConfirmView extends WatchUi.View {
 
     private function drawButtonArc(dc as Graphics.Dc, angle as Number, color as Graphics.ColorType) as Void {
         var centerX = dc.getWidth() / 2;
-        dc.setPenWidth(ARC_WIDTH);
+        var arcWidth = screenPixels(dc, ARC_WIDTH);
+        dc.setPenWidth(arcWidth);
         dc.setColor(color, Graphics.COLOR_TRANSPARENT);
-        dc.drawArc(centerX, dc.getHeight() / 2, centerX - ARC_WIDTH / 2, Graphics.ARC_COUNTER_CLOCKWISE,
+        dc.drawArc(centerX, dc.getHeight() / 2, centerX - arcWidth / 2, Graphics.ARC_COUNTER_CLOCKWISE,
             angle - ARC_SPAN, angle + ARC_SPAN);
     }
 
@@ -67,7 +70,7 @@ class ConfirmView extends WatchUi.View {
     private function markCenter(dc as Graphics.Dc, angle as Number) as [Number, Number] {
         var centerX = dc.getWidth() / 2;
         var centerY = dc.getHeight() / 2;
-        var radius = centerX - MARK_INSET;
+        var radius = centerX - screenPixels(dc, MARK_INSET);
         var radians = Math.toRadians(angle);
         return [
             (centerX + radius * Math.cos(radians)).toNumber(),
@@ -78,17 +81,18 @@ class ConfirmView extends WatchUi.View {
     private function drawCheck(dc as Graphics.Dc, center as [Number, Number], color as Graphics.ColorType) as Void {
         var x = center[0];
         var y = center[1];
-        dc.setPenWidth(4);
+        var size = screenPixels(dc, MARK_SIZE);
+        dc.setPenWidth(screenPixels(dc, MARK_PEN_WIDTH));
         dc.setColor(color, Graphics.COLOR_TRANSPARENT);
-        dc.drawLine(x - MARK_SIZE, y, x - MARK_SIZE / 3, y + MARK_SIZE * 2 / 3);
-        dc.drawLine(x - MARK_SIZE / 3, y + MARK_SIZE * 2 / 3, x + MARK_SIZE, y - MARK_SIZE * 2 / 3);
+        dc.drawLine(x - size, y, x - size / 3, y + size * 2 / 3);
+        dc.drawLine(x - size / 3, y + size * 2 / 3, x + size, y - size * 2 / 3);
     }
 
     private function drawCross(dc as Graphics.Dc, center as [Number, Number], color as Graphics.ColorType) as Void {
         var x = center[0];
         var y = center[1];
-        var half = MARK_SIZE * 3 / 4;
-        dc.setPenWidth(4);
+        var half = screenPixels(dc, MARK_SIZE) * 3 / 4;
+        dc.setPenWidth(screenPixels(dc, MARK_PEN_WIDTH));
         dc.setColor(color, Graphics.COLOR_TRANSPARENT);
         dc.drawLine(x - half, y - half, x + half, y + half);
         dc.drawLine(x - half, y + half, x + half, y - half);

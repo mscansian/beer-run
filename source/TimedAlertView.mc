@@ -9,6 +9,7 @@ import Toybox.WatchUi;
 // runs down around the edge until the alert closes.
 class TimedAlertView extends WatchUi.View {
     private const FRAME_MS = 100;
+    // In pixels of a 260-pixel screen, see screenPixels.
     private const ARC_WIDTH = 8;
 
     private var _showMs as Number;
@@ -49,12 +50,13 @@ class TimedAlertView extends WatchUi.View {
     protected function drawCountdown(dc as Graphics.Dc) as Void {
         var centerX = dc.getWidth() / 2;
         var centerY = dc.getHeight() / 2;
-        var radius = centerX - ARC_WIDTH / 2;
+        var arcWidth = screenPixels(dc, ARC_WIDTH);
+        var radius = centerX - arcWidth / 2;
         var left = 1.0 - (System.getTimer() - _shownAt).toFloat() / _showMs;
         if (left <= 0) {
             return;
         }
-        dc.setPenWidth(ARC_WIDTH);
+        dc.setPenWidth(arcWidth);
         dc.setColor(Graphics.COLOR_YELLOW, Graphics.COLOR_TRANSPARENT);
         if (left >= 1) {
             dc.drawCircle(centerX, centerY, radius);

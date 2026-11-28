@@ -1,6 +1,6 @@
 # Beer Run
 
-A Connect IQ watch app for Garmin Forerunner watches (955 / 955 Solar, 255 / 255S and their Music versions, and 55) that counts the beers in a drinking session.
+A Connect IQ watch app for Garmin Forerunner watches (965, 970, 955 / 955 Solar, 570, 265 / 265S, 255 / 255S and their Music versions, 165, 170, 70 and 55) that counts the beers in a drinking session.
 
 <a href="https://apps.garmin.com/en-US/apps/b6925eb7-3824-4fe2-8256-acb0e89ff6e6"><img src="docs/connect-iq-badge.svg" alt="Available on the Connect IQ Store" height="60"></a>
 

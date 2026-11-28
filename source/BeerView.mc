@@ -4,6 +4,7 @@ import Toybox.Timer;
 import Toybox.WatchUi;
 
 class BeerView extends WatchUi.View {
+    // In pixels of a 260-pixel screen, see screenPixels.
     private const ARC_WIDTH = 8;
 
     private var _session as BeerSession;
@@ -77,8 +78,9 @@ class BeerView extends WatchUi.View {
     private function drawGoalArc(dc as Graphics.Dc, count as Number, goal as Number) as Void {
         var centerX = dc.getWidth() / 2;
         var centerY = dc.getHeight() / 2;
-        var radius = centerX - ARC_WIDTH / 2;
-        dc.setPenWidth(ARC_WIDTH);
+        var arcWidth = screenPixels(dc, ARC_WIDTH);
+        var radius = centerX - arcWidth / 2;
+        dc.setPenWidth(arcWidth);
 
         dc.setColor(Graphics.COLOR_DK_GRAY, Graphics.COLOR_TRANSPARENT);
         dc.drawCircle(centerX, centerY, radius);
