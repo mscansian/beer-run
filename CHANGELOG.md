@@ -4,6 +4,8 @@ All notable changes to Beer Run are listed here, newest first. The format follow
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-11-28
+
 ### Added
 
 - Support for the Forerunner 165, 165 Music, 170, 170 Music, 265, 265S, 570, 70, 965 and 970.
@@ -24,6 +26,7 @@ All notable changes to Beer Run are listed here, newest first. The format follow
 
 First release.
 
-[Unreleased]: https://github.com/mscansian/beer-run/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/mscansian/beer-run/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/mscansian/beer-run/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/mscansian/beer-run/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/mscansian/beer-run/releases/tag/v1.0.0
